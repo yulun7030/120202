@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>百年老樹的健康小學堂</title>
+<style>
+:root{--bg:#e9f3e3;--card:#fbf7ea;--ink:#3a3426;--g:#2f7a43;--g2:#58a35a;--line:#d9d2b8;--sky:#cfe8f5;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.phone,.s,select,.opt,.mr,.nav{color:#2b2518}select{background:#fffdf3}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;display:flex;justify-content:center;align-items:center}
+.phone{width:100%;max-width:400px;height:100%;max-height:820px;position:relative;overflow:hidden;background:linear-gradient(var(--sky),var(--bg) 45%);border-radius:28px;box-shadow:0 8px 30px #0003}
+.s{position:absolute;inset:0;display:none;flex-direction:column;padding:14px 16px;overflow-y:auto}
+.s.on{display:flex}
+.bar{display:flex;align-items:center;justify-content:space-between;font-weight:700;font-size:17px;margin-bottom:10px}
+.bar b{width:30px;cursor:pointer;font-size:22px}
+.card{background:var(--card);border-radius:18px;padding:12px;border:1px solid var(--line)}
+.btn{border:0;background:var(--g);color:#fff;font-size:16px;font-weight:700;padding:12px 20px;border-radius:24px;cursor:pointer;font-family:inherit}
+.btn.o{background:var(--card);color:var(--ink);border:2px solid var(--line)}
+.row{display:flex;gap:10px;margin-top:auto;padding-top:10px}.row .btn{flex:1}
+.hero{font-size:30px;font-weight:900;color:#7a4a1c;text-align:center;line-height:1.3;margin-top:8px}
+.tag{background:#fffbe9;border-radius:14px;padding:8px 12px;text-align:center;font-size:14px;margin:8px 0}
+.mascot{font-size:110px;text-align:center;line-height:1.1}
+.prog{display:flex;justify-content:space-between;text-align:center;font-size:12px;margin-top:8px}
+.prog i{display:block;font-style:normal;font-size:26px;filter:grayscale(1);opacity:.5}.prog .d i{filter:none;opacity:1}
+.nav{display:flex;justify-content:space-around;font-size:12px;margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
+.nav span{text-align:center;cursor:pointer}.nav i{display:block;font-style:normal;font-size:20px}
+.tree{flex:1;display:flex;justify-content:center;align-items:center;min-height:200px;perspective:600px;cursor:grab;touch-action:none;user-select:none}
+.tree svg{width:260px;transition:transform .05s}
+.dots{text-align:center;margin:6px}.dots i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--line);margin:0 3px}.dots i.a{background:var(--g)}
+input[type=range]{width:100%;accent-color:var(--g)}
+.sel{display:flex;align-items:center;justify-content:space-between;padding:8px 0;font-weight:700}
+select{padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14px;width:140px}
+.opts{display:flex;justify-content:space-around;margin:10px 0}
+.opt{text-align:center;cursor:pointer;font-size:13px}.opt i{display:flex;width:62px;height:62px;border-radius:50%;background:var(--card);border:3px solid var(--line);align-items:center;justify-content:center;font-style:normal;font-size:30px;margin-bottom:4px}
+.opt.on i{border-color:var(--g);background:#dff0d8}
+.bark{height:240px;border-radius:18px;background:linear-gradient(90deg,#6b5238,#8a6c4b 40%,#5a4430);position:relative;overflow:hidden}
+.hot{position:absolute;left:48%;top:30%;font-size:60px;cursor:pointer;border:3px dashed #e8a91c;border-radius:50%;padding:8px;animation:p 1.2s infinite}
+@keyframes p{50%{transform:scale(1.08)}}
+.m{height:12px;border-radius:6px;background:var(--line);overflow:hidden;flex:1;margin:0 10px}.m u{display:block;height:100%;background:var(--g);width:0;transition:width .8s}
+.mr{display:flex;align-items:center;font-size:13px;margin:7px 0}
+.ring{width:110px;height:110px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:34px;font-weight:900;color:var(--g)}
+.ring small{font-size:13px}
+.ban{background:#e9b94a;color:#6a3d10;font-size:30px;font-weight:900;text-align:center;padding:10px;border-radius:8px;margin:20px 0 10px}
+.medal{font-size:100px;text-align:center;filter:drop-shadow(0 4px 6px #0004)}
+.phone{background:radial-gradient(ellipse 70% 22% at 15% 102%,#86cc78 62%,transparent 63%),radial-gradient(ellipse 80% 18% at 95% 104%,#6bbd68 62%,transparent 63%),radial-gradient(ellipse 30% 6% at 25% 14%,#fff9 60%,transparent 62%),radial-gradient(ellipse 28% 5% at 80% 24%,#fff9 60%,transparent 62%),linear-gradient(#bfe3f5,#eaf5df 62%)}
+.btn{background:linear-gradient(#4fa05a,#2b7340);box-shadow:0 3px 0 #1d5230,0 6px 10px #0002;border-radius:26px}.btn.o{background:#fffdf3;box-shadow:0 3px 0 #d9d2b8}.btn:active{transform:translateY(2px)}
+.card{background:#fffdf3e8;color:#3a3426;border:2px solid #efe6c8;box-shadow:0 4px 10px #0001}
+.hero{color:#7a4a1c;text-shadow:0 2px 0 #fff,0 0 8px #fff,2px 2px 0 #fff;letter-spacing:2px}.tag{background:#fffbe9;box-shadow:0 2px 6px #0002;color:#3a3426}
+.bark{background:repeating-linear-gradient(88deg,#5e4630 0 6px,#7d6244 6px 13px,#6a5038 13px 18px);box-shadow:inset 0 0 30px #0007,0 4px 10px #0003}
+.hot{border-radius:50%;background:#0002;padding:10px;font-size:0;width:100px;height:100px}
+.ban{background:linear-gradient(#f3cd5a,#d99a2a);color:#7a3c0a;text-shadow:0 2px 0 #fff6;clip-path:polygon(0 0,100% 0,95% 50%,100% 100%,0 100%,5% 50%);padding:14px;letter-spacing:3px}
+.opt i{box-shadow:0 3px 6px #0002}.m{background:#e3dcc2}
+.hot.on{border:3px solid #6fe08a;background:#6fe08a55;animation:none}.hot{left:auto;top:auto}.bark svg{pointer-events:none}
+.phone{border:6px solid #fffdf3;box-shadow:0 0 0 2px #cfc7a8,0 14px 40px #0004;border-radius:36px}
+.s{padding:42px 16px 14px;z-index:1;animation:in .35s}@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.sc{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.status{position:absolute;top:12px;left:26px;right:26px;display:flex;justify-content:space-between;font-size:13px;font-weight:800;z-index:3;color:#2b2518}
+.bar{background:#fffdf3dd;border-radius:22px;padding:7px 12px;box-shadow:0 3px 8px #0002,inset 0 0 0 2px #fff;font-size:18px;color:#2f5f3a}
+.card{border-radius:24px;box-shadow:0 5px 14px #0002,inset 0 0 0 2px #fff}
+.hero{font-size:36px;paint-order:stroke fill;-webkit-text-stroke:7px #fff;text-shadow:0 4px 0 #0002;color:#8a4e1a;line-height:1.2}
+.tag{border-radius:20px;border:2px dashed #e5d49a}
+.btn{position:relative;overflow:hidden;letter-spacing:1px;border:2px solid #1f5a33}.btn.o{border-color:#d9d2b8}
+.btn::after{content:"";position:absolute;left:10%;right:10%;top:3px;height:40%;background:linear-gradient(#fff7,#fff0);border-radius:20px;pointer-events:none}
+input[type=range]{-webkit-appearance:none;height:14px;border-radius:8px;background:linear-gradient(90deg,#7ccb5a,#e0b84a,#b5651d);box-shadow:inset 0 2px 4px #0003}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:#fff;border:5px solid #2f7a43;box-shadow:0 2px 6px #0004}
+select{border-radius:14px;border:2px solid #d9d2b8;font-weight:700;box-shadow:0 2px 0 #e6dfc2}
+.opt i{width:68px;height:68px;background:radial-gradient(circle at 35% 30%,#fff,#efe6c8);border-width:4px}.opt.on i{background:radial-gradient(circle at 35% 30%,#fff,#bfe6b0)}
+.m{height:14px;box-shadow:inset 0 2px 3px #0002}.m u{background:linear-gradient(90deg,#7ccb5a,#2f7a43);border-radius:7px}
+.tree svg{filter:drop-shadow(0 8px 8px #0003)}.dots i{width:9px;height:9px}
+.nav{background:#fffdf3;border-radius:22px;border:0;padding:8px;box-shadow:0 3px 10px #0002}.nav span:first-child{color:#2f7a43;font-weight:800}
+.prog i{width:46px;height:46px;border-radius:50%;background:#efe6c8;line-height:46px;margin:0 auto 4px;font-size:24px}.prog .d i{background:#cdeab8}
+#s7{background:radial-gradient(circle at 50% 38%,#fff8cc,transparent 62%)}
+#s7::before{content:"";position:absolute;top:30px;left:20px;width:9px;height:15px;border-radius:2px;background:#f55;box-shadow:60px 40px #4cb,120px 10px #fc3,200px 50px #6af,260px 20px #f6a,320px 60px #8d4,30px 110px #fc3,90px 150px #f55,300px 130px #4cb,350px 170px #6af,20px 210px #8d4,340px 240px #f6a;transform:rotate(25deg)}
+.ban{box-shadow:0 5px 0 #b27a1c}
+body,button,select{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+.s{padding-top:20px}
+.card{background:linear-gradient(#fffefa,#fbf4dd)}
+#s2 .card,#s6 .card:last-of-type{border-left:6px solid #7cbc5a}
+.fl{position:absolute;top:-24px;font-size:16px;z-index:0;pointer-events:none;opacity:.85;animation:fall 10s linear infinite}
+@keyframes fall{to{transform:translate(50px,880px) rotate(400deg)}}
+.bf{position:absolute;z-index:0;pointer-events:none;font-size:20px;animation:fly 7s ease-in-out infinite}
+@keyframes fly{0%,100%{transform:translate(0,0) rotate(-8deg)}50%{transform:translate(30px,-24px) rotate(10deg)}}
+.nav span:first-child{background:#e3f3d6;border-radius:14px;padding:3px 12px}
+.bar{font-weight:900;letter-spacing:1px}.btn{font-weight:900}
+.hero::before,.hero::after{content:"🌱";font-size:22px;-webkit-text-stroke:0;margin:0 6px;vertical-align:middle}
+.card .m{background:#eadfbf}
+#s4 .bark{height:200px}#s4 .opts{margin:6px 0}#s4 .opt i{width:56px;height:56px}
+.opt:not(.on){opacity:.6;filter:grayscale(.7)}.dec{animation:none!important;border:3px dashed #fff5!important}.shake{animation:sh .4s!important}@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+#info{font-size:13px;line-height:1.55;margin-top:8px;padding:10px 12px}#info b.t{font-size:15px;color:#2f7a43}#info p{margin:4px 0 0}#info em{font-style:normal;font-weight:800;color:#a8601c}
+svg.mascot{animation:bob 2.4s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-7px)}}
+.tree{position:relative}.hint{position:absolute;right:-2px;top:14%;background:#fffdf3;border-radius:16px;padding:6px 10px;font-size:12px;box-shadow:0 3px 8px #0003;pointer-events:none;z-index:2;line-height:1.4}
+.pills{display:flex;justify-content:space-between;margin:6px 0 0}.pills span{padding:4px 16px;border-radius:14px;font-size:13px;font-weight:800;box-shadow:0 2px 5px #0002}
+.tabs{display:flex;margin-bottom:8px;border-radius:16px;overflow:hidden;font-size:13px;font-weight:800;text-align:center;box-shadow:0 2px 6px #0002}.tabs span{flex:1;padding:8px;background:#efe9d2;color:#9a9170}.tabs .a{background:#2f7a43;color:#fff}
+.sel{border-bottom:2px dashed #eadfbf}.sel:last-child{border:0}
+.ring{filter:drop-shadow(0 4px 6px #0003)}#tm{background:#fffdf3;border-radius:16px;padding:3px 12px;color:#2f7a43;font-size:15px}
+.sky{position:absolute;inset:0;pointer-events:none}
+#toast{position:absolute;bottom:80px;left:50%;transform:translateX(-50%);background:#000b;color:#fff;padding:8px 16px;border-radius:20px;font-size:14px;opacity:0;transition:.3s;pointer-events:none}
+</style></head><body>
+<div class="phone">
+<svg width="0" height="0" style="position:absolute"><defs>
+<radialGradient id="gm" cx=".35" cy=".3"><stop offset="0" stop-color="#fff3a8"/><stop offset=".6" stop-color="#f2b632"/><stop offset="1" stop-color="#c9821a"/></radialGradient>
+<linearGradient id="gc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7ccb5a"/><stop offset="1" stop-color="#2f8a45"/></linearGradient>
+<g id="girl"><ellipse cx="16" cy="84" rx="13" ry="24" fill="#6b3f26" transform="rotate(12 16 84)"/><ellipse cx="104" cy="84" rx="13" ry="24" fill="#6b3f26" transform="rotate(-12 104 84)"/><path d="M30 150Q32 114 60 112Q88 114 90 150Z" fill="#fff"/><path d="M32 150Q34 118 50 114L56 150ZM88 150Q86 118 70 114L64 150Z" fill="#7cbc5a"/><path d="M50 112L60 126L70 112Z" fill="#f26a6a"/><circle cx="60" cy="62" r="42" fill="#7a4a2c"/><rect x="51" y="96" width="18" height="18" rx="6" fill="#ffd5bd"/><path d="M51 100Q60 108 69 100V104Q60 112 51 104Z" fill="#e8a98a" opacity=".55"/><ellipse cx="60" cy="70" rx="35" ry="31" fill="#ffe3cf"/><path d="M25 64Q34 38 60 44Q86 38 95 64Q84 50 66 52Q44 50 25 64Z" fill="#7a4a2c"/><ellipse cx="60" cy="40" rx="46" ry="9" fill="#dcc58c"/><path d="M30 40Q30 8 60 8Q90 8 90 40Z" fill="#f4e6bc"/><path d="M30 40Q60 47 90 40L90 33Q60 40 30 33Z" fill="#7cbc5a"/><path d="M60 9Q56 -4 70 -5Q72 8 60 9ZM60 9Q58 0 48 0Q48 8 60 9Z" fill="#5fae4a"/><ellipse cx="46" cy="72" rx="6.5" ry="8.5" fill="#3a2318"/><ellipse cx="74" cy="72" rx="6.5" ry="8.5" fill="#3a2318"/><circle cx="48" cy="68.5" r="2.8" fill="#fff"/><circle cx="76" cy="68.5" r="2.8" fill="#fff"/><circle cx="44.5" cy="75" r="1.3" fill="#fff"/><circle cx="72.5" cy="75" r="1.3" fill="#fff"/><ellipse cx="37" cy="83" rx="7" ry="4" fill="#ff9a9a" opacity=".75"/><ellipse cx="83" cy="83" rx="7" ry="4" fill="#ff9a9a" opacity=".75"/><path d="M53 82Q60 92 67 82Z" fill="#d9534a"/><ellipse cx="60" cy="86.5" rx="4" ry="2.2" fill="#ff8a8a"/><g fill="#ff6f91"><circle cx="10" cy="66" r="5"/><circle cx="110" cy="66" r="5"/><circle cx="15" cy="72" r="4"/><circle cx="105" cy="72" r="4"/></g><path d="M88 112L80 126" stroke="#d98a2b" stroke-width="6" stroke-linecap="round"/><circle cx="98" cy="98" r="14" fill="#bfe8f8" stroke="#e0953a" stroke-width="5"/><circle cx="93" cy="93" r="4" fill="#fff" opacity=".85"/><circle cx="80" cy="126" r="6.5" fill="#ffe3cf"/><path d="M112 70l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#ffd84d"/></g>
+<g id="girlOld" style="display:none"><path d="M26 150Q28 100 60 98Q92 100 94 150Z" fill="#fff"/><path d="M30 150Q32 108 50 102L55 150ZM90 150Q88 108 70 102L65 150Z" fill="#6aa84f"/><circle cx="60" cy="60" r="38" fill="#6b3f26"/><ellipse cx="60" cy="66" rx="30" ry="29" fill="#fde0c8"/><path d="M29 60Q45 36 60 46Q78 36 91 60Q80 48 60 52Q42 48 29 60Z" fill="#6b3f26"/><ellipse cx="60" cy="40" rx="48" ry="10" fill="#dcc58c"/><path d="M31 40Q32 8 60 8Q88 8 89 40Z" fill="#f1e2b6"/><rect x="31" y="33" width="58" height="6" fill="#8a6a3a"/><path d="M60 9Q58 -2 70 -3Q72 8 60 9Z" fill="#4f9a4a"/><circle cx="47" cy="68" r="4.5" fill="#2b1a10"/><circle cx="73" cy="68" r="4.5" fill="#2b1a10"/><circle cx="45.5" cy="66.5" r="1.6" fill="#fff"/><circle cx="71.5" cy="66.5" r="1.6" fill="#fff"/><ellipse cx="40" cy="78" rx="6" ry="3.5" fill="#f5a09a" opacity=".7"/><ellipse cx="80" cy="78" rx="6" ry="3.5" fill="#f5a09a" opacity=".7"/><path d="M52 78Q60 88 68 78Z" fill="#c0443c"/><path d="M88 110L80 124" stroke="#d98a2b" stroke-width="6" stroke-linecap="round"/><circle cx="98" cy="96" r="14" fill="#bfe8f8" stroke="#d98a2b" stroke-width="5"/><circle cx="93" cy="91" r="4" fill="#fff" opacity=".8"/><circle cx="80" cy="124" r="6" fill="#fde0c8"/></g>
+<g id="fung"><path d="M0 34Q8 2 40 0Q72 2 78 34Q40 46 0 34Z" fill="#d9a35f"/><path d="M6 24Q14 8 40 6Q64 8 72 24Q40 16 6 24Z" fill="#efc98a"/><path d="M0 34Q40 46 78 34Q40 40 0 34Z" fill="#f6e3b8"/></g>
+<g id="medal"><path d="M25 100Q-5 60 20 20M25 100Q5 70 25 40M95 100Q125 60 100 20M95 100Q115 70 95 40" stroke="#6aa84f" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="60" cy="60" r="40" fill="url(#gm)" stroke="#b8741a" stroke-width="4"/><circle cx="60" cy="60" r="31" fill="none" stroke="#fff6" stroke-width="2"/><path d="M60 36Q86 44 60 84Q34 44 60 36Z" fill="#3f9c46"/><path d="M60 44V76" stroke="#bfe6a8" stroke-width="2"/><path d="M45 96L38 124L52 116L60 126L68 116L82 124L75 96Z" fill="#c9821a"/></g>
+</defs></svg>
+
+<svg class="sc" viewBox="0 0 400 820" preserveAspectRatio="xMidYMax slice"><circle cx="350" cy="70" r="56" fill="#fff6b0" opacity=".35"/><circle cx="350" cy="70" r="30" fill="#ffe86a"/><path d="M0 0H110L0 150Z" fill="#6fbf6a" opacity=".35"/><path d="M400 0H300L400 90Z" fill="#6fbf6a" opacity=".25"/><g fill="#fff" opacity=".9"><ellipse cx="70" cy="110" rx="46" ry="14"/><ellipse cx="100" cy="98" rx="30" ry="14"/><ellipse cx="320" cy="150" rx="40" ry="12"/><ellipse cx="345" cy="138" rx="26" ry="12"/></g><path d="M0 520Q100 465 200 510T400 485V820H0Z" fill="#a9d89a"/><g transform="translate(262 395)"><rect x="0" y="44" width="128" height="84" fill="#f6e9cc"/><rect x="44" y="4" width="40" height="124" fill="#f0dcb4"/><path d="M38 4L64 -20L90 4Z" fill="#c9684a"/><circle cx="64" cy="26" r="11" fill="#fff" stroke="#b8956a" stroke-width="2"/><path d="M64 26V19M64 26L69 28" stroke="#444" stroke-width="1.5"/><path d="M-6 46H134L126 36H6Z" fill="#c9684a"/><g fill="#8ec5e0"><rect x="10" y="60" width="14" height="18"/><rect x="30" y="60" width="8" height="18"/><rect x="92" y="60" width="8" height="18"/><rect x="106" y="60" width="14" height="18"/><rect x="10" y="92" width="14" height="18"/><rect x="106" y="92" width="14" height="18"/></g></g><g><rect x="28" y="470" width="12" height="60" fill="#7a5a3a"/><circle cx="34" cy="450" r="34" fill="#5fae5a"/><circle cx="20" cy="468" r="24" fill="#4f9a4a"/><rect x="236" y="495" width="8" height="40" fill="#7a5a3a"/><circle cx="240" cy="482" r="24" fill="#6cbb62"/></g><path d="M0 640Q120 585 240 640T400 618V820H0Z" fill="#7dc472"/><path d="M0 730Q150 685 300 735T400 712V820H0Z" fill="#5fb066"/><g fill="#3f9c46" opacity=".8"><circle cx="20" cy="700" r="22"/><circle cx="50" cy="710" r="16"/><circle cx="380" cy="690" r="24"/><circle cx="350" cy="705" r="16"/></g><g fill="#fff"><circle cx="90" cy="680" r="3"/><circle cx="150" cy="700" r="3"/><circle cx="300" cy="670" r="3"/></g></svg>
+<span class="fl" style="left:12%">🍃</span><span class="fl" style="left:55%;animation-delay:4s;font-size:13px">🍂</span><span class="fl" style="left:82%;animation-delay:7s">🍃</span><span class="bf" style="left:76%;top:46%">🦋</span>
+
+<div class="s on" id="s1">
+ <div class="hero">百年老樹的<br>健康小學堂</div>
+ <div class="tag">化身校園小樹醫，<br>開啟數位生態探險！</div>
+ <svg class="mascot" viewBox="-5 -5 130 160" style="height:210px;display:block;margin:0 auto 8px;filter:drop-shadow(0 4px 4px #0003)"><use href="#girl"/></svg>
+ <button class="btn" onclick="go(2)">開始探險 ▶</button>
+ <div class="card" style="margin-top:12px"><div style="display:flex;justify-content:space-between;font-size:14px;font-weight:700"><span>任務進度</span><span id="pc">0 / 4</span></div>
+ <div class="prog" id="prog"><div><i>🌳</i>探索<br>老樹</div><div><i>🔍</i>辨識<br>健康</div><div><i>📋</i>健康<br>檢查</div><div><i>🏆</i>完成<br>任務</div></div></div>
+ <div class="nav"><span><i>🏠</i>首頁</span><span onclick="toast('任務：完成四個步驟')"><i>🎯</i>任務</span><span onclick="toast('成就：校園小樹醫')"><i>🏅</i>成就</span><span onclick="toast('設定')"><i>⚙️</i>設定</span></div>
+</div>
+
+<div class="s" id="s2">
+ <div class="bar"><b onclick="go(1)">‹</b>3D 老樹探索<b onclick="toast('拖曳旋轉、點擊樹木看知識')">?</b></div>
+ <div class="tree" id="tr"><div class="hint">點擊了解<br>樹木構造！👆</div><svg viewBox="0 0 260 260" id="t2"><ellipse cx="130" cy="240" rx="104" ry="18" fill="#9a9a8e"/><ellipse cx="130" cy="236" rx="104" ry="16" fill="#cfcfc2"/><ellipse cx="130" cy="236" rx="84" ry="12" fill="#8fbf6a"/><path d="M60 234v6M95 238v6M130 240v6M165 238v6M200 234v6" stroke="#9a9a8e" stroke-width="2"/><path d="M112 235 Q118 170 108 140 L152 140 Q142 170 148 235Z" fill="#7a5a3a"/><path d="M130 150L84 112M130 150L176 108" stroke="#7a5a3a" stroke-width="9" stroke-linecap="round"/><g class="cn" fill="url(#gc)"><circle cx="130" cy="68" r="55"/><circle cx="72" cy="102" r="45"/><circle cx="188" cy="102" r="45"/><circle cx="130" cy="118" r="46"/></g><g fill="#b5ec86" opacity=".45"><circle cx="110" cy="48" r="22"/><circle cx="58" cy="88" r="16"/><circle cx="160" cy="90" r="14"/></g><g fill="#1d6a34" opacity=".25"><circle cx="150" cy="135" r="22"/><circle cx="195" cy="118" r="16"/></g></svg></div>
+ <div style="text-align:center;font-size:13px">↔ 拖曳旋轉 · 點擊樹木</div>
+ <div class="card" style="margin-top:8px"><b>🌿 樹木小知識</b><div id="tip" style="margin-top:6px;font-size:14px;line-height:1.5"></div></div>
+ <div class="dots" id="dots"></div>
+ <div class="row"><button class="btn o" onclick="go(1)">返回</button><button class="btn" onclick="go(3)">下一步 ›</button></div>
+</div>
+
+<div class="s" id="s3">
+ <div class="bar"><b onclick="go(2)">‹</b>環境壓迫互動<b onclick="toast('拖曳滑桿改變水泥覆蓋率')">?</b></div>
+ <div style="text-align:center;font-size:14px">拖曳滑桿，看看環境變化吧！</div>
+ <div style="text-align:center;font-weight:700;margin:8px">水泥覆蓋率：<span id="cv">60</span>%</div>
+ <input type="range" id="rg" min="0" max="100" value="60">
+ <div class="pills"><span style="background:#d4f0c4;color:#2f7a43">🌿 健康環境</span><span style="background:#fbe3b8;color:#a8601c">🍂 高壓環境</span></div>
+ <div class="tree" style="cursor:default"><svg viewBox="0 0 260 260" id="t3"><rect x="0" y="228" width="260" height="32" id="gr" fill="#8bb878"/><rect id="cem" x="0" y="228" width="156" height="32" fill="#b4b4b0"/><path d="M40 232V260M90 232V260M140 232V260" stroke="#8d8d88" stroke-width="2"/><path d="M112 235 Q118 170 108 140 L152 140 Q142 170 148 235Z" fill="#7a5a3a"/><g id="cn3" fill="#3f9c46"><circle cx="130" cy="68" r="55"/><circle cx="72" cy="102" r="45"/><circle cx="188" cy="102" r="45"/><circle cx="130" cy="118" r="46"/></g><g fill="#fff" opacity=".18"><circle cx="110" cy="48" r="22"/><circle cx="58" cy="88" r="16"/></g><g fill="#000" opacity=".12"><circle cx="150" cy="135" r="22"/><circle cx="195" cy="118" r="16"/></g></svg></div>
+ <div class="card" id="msg" style="font-size:14px">⚠️ 過多的水泥會讓樹木根系缺氧，導致樹木枯黃。</div>
+ <div class="row"><button class="btn o" onclick="go(2)">返回</button><button class="btn" onclick="go(4)">下一步 ›</button></div>
+</div>
+
+<div class="s" id="s4">
+ <div class="bar"><b onclick="go(3)">‹</b>找出異常警訊<span id="tm" style="font-size:15px">⏱ 00:45</span></div>
+ <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><svg viewBox="15 -5 90 100" width="42" height="46" style="flex:none;filter:drop-shadow(0 2px 3px #0003)"><use href="#girl"/></svg><div style="position:relative;background:#fffdf3;border-radius:16px;padding:7px 12px;font-size:14px;font-weight:800;color:#2f5f3a;box-shadow:0 3px 8px #0002">找出 3 個異常警訊，點擊它們！</div></div>
+ <div class="bark"><div class="hot" onclick="pick(0)" style="left:42%;top:14%"><svg viewBox="-4 -2 86 50" width="80" height="46"><use href="#fung"/></svg></div><div class="hot" onclick="pick(1)" style="left:6%;top:48%;width:84px;height:84px;animation-delay:.4s"><svg viewBox="0 0 60 60" width="60" height="60"><path d="M8 54L30 30L50 8M30 30L14 14M30 30L52 34" stroke="#d8c9a0" stroke-width="5" fill="none" stroke-linecap="round"/></svg></div><div class="hot" onclick="pick(2)" style="right:8%;top:50%;width:90px;height:90px;animation-delay:.8s"><svg viewBox="0 0 60 60" width="64" height="64"><ellipse cx="30" cy="32" rx="24" ry="20" fill="#9a7a52"/><ellipse cx="26" cy="26" rx="12" ry="8" fill="#b8966a"/><path d="M10 36Q30 50 52 34" stroke="#5a4430" stroke-width="3" fill="none"/></svg></div><div class="hot dec" onclick="wrong(0)" style="left:10%;top:10%;width:64px;height:64px"><svg viewBox="0 0 40 40" width="40" height="40"><circle cx="14" cy="22" r="10" fill="#6fae4a"/><circle cx="27" cy="18" r="9" fill="#8cc85a"/><circle cx="24" cy="28" r="8" fill="#5a9a3e"/></svg></div><div class="hot dec" onclick="wrong(1)" style="right:30%;top:44%;width:60px;height:60px"><svg viewBox="0 0 40 40" width="36" height="36"><ellipse cx="20" cy="20" rx="10" ry="14" fill="#4a3626"/><ellipse cx="20" cy="20" rx="5" ry="8" fill="#35261a"/></svg></div>
+</div>
+ <div class="card" id="info">🔍 點擊樹幹上的可疑處，看看它是什麼！小心，有些是正常的自然現象。</div>
+ <div style="text-align:center;margin-top:10px;font-size:14px">已找到 <b id="fc">0</b> / 3</div>
+ <div class="opts" id="op"><div class="opt" onclick="pick(0)"><i>🍄</i>真菌</div><div class="opt" onclick="pick(1)"><i>🌿</i>枯枝</div><div class="opt" onclick="pick(2)"><i>🪵</i>樹瘤</div></div>
+ <div class="row"><button class="btn o" onclick="go(3)">返回</button><button class="btn" onclick="chk()">確認答案 ›</button></div>
+</div>
+
+<div class="s" id="s5">
+ <div class="bar"><b onclick="go(4)">‹</b>健康檢查表<b></b></div>
+ <div class="tabs"><span class="a">基本資訊</span><span>觀察紀錄</span><span>照片上傳</span></div>
+ <div class="card">
+  <div class="sel">🌳 樹冠茂度<select data-k="0"><option value="">請選擇</option><option value="95">茂密</option><option value="80">普通</option><option value="55">稀疏</option></select></div>
+  <div class="sel">🪵 樹幹腐朽<select data-k="1"><option value="">請選擇</option><option value="95">無</option><option value="75">輕微</option><option value="50">嚴重</option></select></div>
+  <div class="sel">🌱 棲地限制<select data-k="2"><option value="">請選擇</option><option value="95">寬敞</option><option value="80">部分鋪面</option><option value="50">幾乎水泥</option></select></div>
+  <div class="sel">🐛 病蟲害<select data-k="3"><option value="">請選擇</option><option value="95">無</option><option value="75">少量</option><option value="45">大量</option></select></div>
+ </div>
+ <label class="card" style="margin-top:10px;text-align:center;cursor:pointer;font-size:14px">📷 點擊上傳照片（可選）<input type="file" accept="image/*" hidden id="ph"><div id="pv" style="margin-top:6px"></div></label>
+ <div class="row"><button class="btn o" onclick="go(4)">返回</button><button class="btn" onclick="submit()">提交紀錄 ›</button></div>
+</div>
+
+<div class="s" id="s6">
+ <div class="bar"><b onclick="go(5)">‹</b>診斷報告<b></b></div>
+ <div style="display:flex;gap:12px;align-items:center"><div class="ring" id="rg6" style="background:conic-gradient(var(--g) 0%,var(--line) 0)"><div style="background:var(--bg);border-radius:50%;width:92px;height:92px;display:flex;flex-direction:column;align-items:center;justify-content:center"><span id="sc">85</span><small id="st">健康良好</small></div></div>
+ <div class="card" style="font-size:13px"><b>整體評估</b><br><span id="ev">樹木目前健康狀況良好，仍需留意環境壓力。</span></div></div>
+ <b style="margin-top:12px">🌿 各項評估結果</b>
+ <div id="bars"></div>
+ <div class="card" style="font-size:13px;margin-top:6px">💡 <b>建議改善</b><br>減少周圍水泥覆蓋，定期觀察樹木健康狀況。</div>
+ <div class="row"><button class="btn o" onclick="go(5)">返回</button><button class="btn" onclick="go(7)">下一步 ›</button></div>
+</div>
+
+<div class="s" id="s7">
+ <div class="ban">任務完成！</div>
+ <div style="text-align:center;font-weight:800;font-size:18px">你已成為<br>校園小樹醫！</div>
+ <svg viewBox="-10 0 140 130" style="height:170px;display:block;margin:0 auto;filter:drop-shadow(0 4px 6px #0004)"><use href="#medal"/></svg>
+ <svg viewBox="-5 -5 130 160" style="height:150px;display:block;margin:0 auto"><use href="#girl"/></svg>
+ <div class="card" style="text-align:center;font-size:14px">獲得成就<br><b>「校園小樹醫」徽章</b></div>
+ <div class="row"><button class="btn o" onclick="toast('感謝填寫問卷！')">填寫問卷</button><button class="btn" onclick="home()">返回首頁</button></div>
+</div>
+<div id="toast"></div>
+</div>
+
+<script>
+var $=function(i){return document.getElementById(i)},done=0,cur=1,sel=[0,0,0],timer,tl=45;
+function toast(t){var e=$('toast');e.textContent=t;e.style.opacity=1;setTimeout(function(){e.style.opacity=0},1600)}
+function go(n){document.querySelectorAll('.s').forEach(function(s){s.classList.remove('on')});$('s'+n).classList.add('on');cur=n;
+ if(n>=2&&n<=3)done=Math.max(done,1);if(n==4)done=Math.max(done,2);if(n==6)done=Math.max(done,3);if(n==7)done=4;
+ clearInterval(timer);if(n==4){tl=45;tick();timer=setInterval(tick,1000)}if(n==6)report()}
+function tick(){$('tm').textContent='⏱ 00:'+String(tl).padStart(2,'0');if(tl--<=0){clearInterval(timer);toast('時間到！')}}
+function updProg(){$('pc').textContent=done+' / 4';document.querySelectorAll('#prog div').forEach(function(d,i){d.className=i<done?'d':''})}
+function home(){updProg();go(1)}
+var tips=['刺格仔（台灣柘樹）具有堅硬的棘刺，能保護樹木免受掠食者。','樹冠像一把大傘，能遮蔭並降低周圍溫度。','樹幹的年輪記錄了每年的生長與氣候。','根系需要透水、透氣的土壤才能健康呼吸。'],ti=0;
+function showTip(){$('tip').textContent=tips[ti];$('dots').innerHTML=tips.map(function(_,i){return '<i class="'+(i==ti?'a':'')+'"></i>'}).join('')}showTip();
+var drag=false,sx=0,rot=0,tr=$('tr');
+tr.onpointerdown=function(e){drag=true;sx=e.clientX;tr.setPointerCapture(e.pointerId);tr.moved=0};
+tr.onpointermove=function(e){if(!drag)return;var d=e.clientX-sx;if(Math.abs(d)>3)tr.moved=1;rot=d;$('t2').style.transform='rotateY('+rot+'deg)'};
+tr.onpointerup=function(){drag=false;if(!tr.moved){ti=(ti+1)%tips.length;showTip()}$('t2').style.transform='rotateY(0)'};
+function mix(a,b,t){return Math.round(a+(b-a)*t)}
+$('rg').oninput=function(){var v=+this.value,t=v/100;$('cv').textContent=v;$('cem').setAttribute('width',v*2.6);
+ $('cn3').setAttribute('fill','rgb('+mix(63,196,t)+','+mix(156,160,t)+','+mix(70,90,t)+')');
+ $('cn3').style.opacity=1-t*.35;$('gr').setAttribute('fill','rgb('+mix(139,170,t)+','+mix(184,170,t)+','+mix(120,170,t)+')');
+ $('msg').textContent=v<30?'🌱 環境透水良好，樹木根系能自在呼吸。':v<70?'⚠️ 過多的水泥會讓樹木根系缺氧，導致樹木枯黃。':'🚨 高壓環境！根系嚴重缺氧，樹葉大量枯黃。'};
+$('rg').oninput.call($('rg'));
+var D=[['🍄 真菌（樹幹上的硬質菇體）','樹幹基部或傷口處長出半圓形、硬硬的架狀菇體。','真菌孢子從傷口入侵，分解木質部。','樹幹內部慢慢腐朧、中空，強度下降，有倒伏風險。','記錄位置與大小，請合格樹醫評估，不要自行刮除。'],['🥢 枯枝（樹冠中的乾枯枝條）','沒有葉片、樹皮剥落、容易折斷的乾枯枝條。','根系受壓、缺水缺氧或病蟲害，連養分都送不到。','是樹木衰弱的早期訊號，掉落時還可能砍傷路人。','定期巡視，由專業人員修剪，並改善根部環境。'],['🪵 樹瘤（樹幹異常隆起）','樹幹上不規則、粗糙的異常腫塊。','病菌、昆蟲或外力傷害，造成細胞異常增生。','干擾水分和養分的運輸，嚴重時讓樹幹脆弱。','拍照記錄大小變化，通報專業樹醫檢查。']],L=['外觀','原因','影響','建議'];
+function pick(i){sel[i]=1;document.querySelectorAll('.opt')[i].classList.add('on');document.querySelectorAll('.hot')[i].classList.add('on');$('fc').textContent=sel[0]+sel[1]+sel[2];var d=D[i];$('info').innerHTML='<b class="t">'+d[0]+'</b>'+L.map(function(l,k){return '<p><em>'+l+'：</em>'+d[k+1]+'</p>'}).join('')}
+function wrong(i){var e=document.querySelectorAll('.dec')[i];e.classList.add('shake');setTimeout(function(){e.classList.remove('shake')},400);$('info').innerHTML=i?'🪵 <b class="t">正常的樹節</b><p>這是樹枝自然脱落留下的疤痕，已經癖合，不是警訊。再找找看！</p>':'🌿 <b class="t">正常的苔藓</b><p>苔藓喜歡潮濕，是樹皮上常見的自然現象，不會傷害樹木。再找找看！</p>'}
+function chk(){if(sel[0]+sel[1]+sel[2]<3){toast('還有警訊沒找到喔！');return}go(5)}
+document.querySelector('#ph').onchange=function(){var f=this.files[0];if(f)$('pv').innerHTML='<img src="'+URL.createObjectURL(f)+'" style="max-width:100%;max-height:90px;border-radius:10px">'};
+function submit(){var s=document.querySelectorAll('#s5 select'),ok=true;s.forEach(function(x){if(!x.value)ok=false});if(!ok){toast('請完成所有欄位');return}go(6)}
+function report(){var s=document.querySelectorAll('#s5 select'),names=['樹冠茂度','樹幹健康','棲地環境','病蟲害風險'],h='',sum=0;
+ s.forEach(function(x,i){var v=+x.value||85;sum+=v;h+='<div class="mr">'+names[i]+'<div class="m"><u data-w="'+v+'"></u></div>'+v+'%</div>'});
+ var a=Math.round(sum/4);$('bars').innerHTML=h;$('sc').textContent=a;$('st').textContent=a>=80?'健康良好':a>=65?'需要留意':'需要治療';
+ $('ev').textContent=a>=80?'樹木目前健康狀況良好，仍需留意環境壓力。':a>=65?'樹木有些壓力徵兆，建議持續觀察與改善環境。':'樹木健康警訊明顯，建議請專業樹醫處理。';
+ $('rg6').style.background='conic-gradient(var(--g) '+a+'%,var(--line) 0)';
+ setTimeout(function(){document.querySelectorAll('.m u').forEach(function(u){u.style.width=u.dataset.w+'%'})},50)}
+</script></body></html>
